@@ -103,10 +103,21 @@ install_plugins() {
     echo "plugins pending: open Orca and run $here/install.sh --plugins"; return 0
   fi
   pending=0
+  switched=0
   tab=$(printf '\t')
   while IFS=$tab read -r id cat ver name <&3; do
     case "$id" in ""|"#"*) continue ;; esac
     if printf '%s\n' "$have" | cut -f1 | grep -qxF "$id"; then echo "ok $name (already installed)"; continue; fi
+    # a fresh Orca ships with plugins turned off and refuses every install.
+    # turning them on approves nothing: plugins that run code still ask.
+    if [ "$switched" = 0 ]; then
+      if ! out=$("$orca" plugin system on 2>&1); then
+        printf 'ERROR could not turn plugins on in Orca:\n%s\n' "$out"
+        echo "turn them on in Orca (Settings > Plugins) and run $here/install.sh --plugins"
+        return 0
+      fi
+      switched=1
+    fi
     code=0
     case "$cat" in
       official|community) out=$("$orca" plugin install "$id" --catalog "$cat" 2>&1) || code=$? ;;

@@ -23,6 +23,7 @@ shortcuts. Also the Orca theme and plugins, and basic Claude Code settings.
 
 Test it: `⌥Space` `f` `f` opens the file finder.
 
+The script turns plugins on in Orca, since a fresh install ships with them off.
 Plugins that run code are never approved for you: the script prints what they ask
 for and the command to accept them. The newest version is installed; the one in
 `plugins.txt` is only a reference.
