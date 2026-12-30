@@ -1,0 +1,6 @@
+{
+  "agents.defaultAgent": "claude",
+  "sidebar.showArtifacts": true,
+  "terminal.darkTheme": "plugin:stablyai.orca-ayu-theme/ayu-mirage",
+  "terminal.lightTheme": "plugin:stablyai.orca-ayu-theme/ayu-light"
+}

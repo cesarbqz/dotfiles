@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "keybindings": {},
+  "platforms": {
+    "darwin": {
+      "terminal.focusPreviousPane": [
+        "Mod+BracketLeft",
+        "Alt+H"
+      ],
+      "terminal.focusNextPane": [
+        "Mod+BracketRight",
+        "Alt+L"
+      ],
+      "worktree.navigateDown": [
+        "Mod+Shift+ArrowDown",
+        "Alt+J"
+      ],
+      "worktree.navigateUp": [
+        "Mod+Shift+ArrowUp",
+        "Alt+K"
+      ],
+      "tab.previousAllTypes": [
+        "Mod+Shift+BracketLeft",
+        "Alt+Shift+H"
+      ],
+      "tab.nextAllTypes": [
+        "Mod+Shift+BracketRight",
+        "Alt+Shift+L"
+      ],
+      "terminal.splitRight": [
+        "Mod+D",
+        "Alt+Shift+Backslash"
+      ],
+      "terminal.splitDown": [
+        "Mod+Shift+D",
+        "Alt+Backslash",
+        "Alt+Minus"
+      ],
+      "terminal.expandPane": [
+        "Mod+Shift+Enter",
+        "Alt+M"
+      ],
+      "terminal.closePane": [
+        "Mod+W",
+        "Alt+Q"
+      ],
+      "tab.close": [
+        "Mod+W",
+        "Alt+C"
+      ],
+      "tab.newTerminal": [
+        "Mod+T",
+        "Alt+Shift+T"
+      ],
+      "tab.newAgent": [
+        "Mod+Alt+T",
+        "Alt+A"
+      ],
+      "tab.rename": [
+        "Mod+R",
+        "Alt+R"
+      ],
+      "worktree.quickOpen": [
+        "Mod+P",
+        "Alt+Shift+F"
+      ],
+      "sidebar.search.toggle": [
+        "Mod+Shift+F",
+        "Alt+Slash"
+      ],
+      "worktree.palette": [
+        "Mod+K",
+        "Alt+Semicolon"
+      ],
+      "sidebar.explorer.toggle": [
+        "Mod+Shift+E",
+        "Alt+Shift+E"
+      ],
+      "sidebar.sourceControl.toggle": [
+        "Mod+Shift+G",
+        "Alt+G"
+      ],
+      "sidebar.focusWorktreeList": [
+        "Mod+Shift+0",
+        "Alt+0"
+      ],
+      "dashboard.toggle": [
+        "Cmd+Ctrl+Alt+Shift+H"
+      ],
+      "tab.newAgent.claude": [
+        "Cmd+Ctrl+Alt+Shift+C"
+      ],
+      "sourceControl.sendReviewNotes": [
+        "Cmd+Ctrl+Alt+Shift+S"
+      ],
+      "editor.toggleChangesView": [
+        "Cmd+Ctrl+Alt+Shift+D"
+      ],
+      "sidebar.checks.toggle": [
+        "Cmd+Ctrl+Alt+Shift+P"
+      ]
+    },
+    "linux": {},
+    "win32": {}
+  }
+}

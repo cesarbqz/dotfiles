@@ -103,6 +103,43 @@ for tool in nvim tmux; do
   echo
 done
 
+# makes nvim the default $EDITOR by appending to the login shell's rc file,
+# unless it already is
+set_editor() {
+  case "$(basename "${SHELL:-sh}")" in
+    zsh) rc="${ZDOTDIR:-$HOME}/.zshrc" ;;
+    bash) if [ "$(uname)" = Darwin ]; then rc="$HOME/.bash_profile"; else rc="$HOME/.bashrc"; fi ;;
+    *) echo "unknown shell ${SHELL:-}: set EDITOR=nvim by hand"; return 0 ;;
+  esac
+
+  # the last uncommented assignment in the file is the one that counts
+  current=$(sed -n 's/^[[:space:]]*\(export[[:space:]][[:space:]]*\)\{0,1\}EDITOR=//p' "$rc" 2>/dev/null |
+    tail -1 | sed 's/[[:space:]]*#.*//' | tr -d "\"'")
+  # not in the rc file: it may come from another one (.zshenv, .profile, ...)
+  current=${current:-${EDITOR:-}}
+  case "${current##*/}" in
+    nvim|nvim\ *) echo "EDITOR is already $current"; return 0 ;;
+  esac
+
+  printf '\n# added by dotfiles/install.sh\nexport EDITOR=nvim\n' >> "$rc"
+  echo "EDITOR=nvim added to $rc${current:+ (it was $current)} — open a new shell to use it"
+}
+
+echo "== editor =="
+set_editor
+echo
+
+# macOS only, and only where Orca is installed: it also sets up Karabiner
+if [ "$(uname)" = Darwin ] && [ -d /Applications/Orca.app ]; then
+  echo "== orca =="
+  if [ "$with_deps" -eq 1 ]; then
+    sh "$dotfiles_dir/orca/install.sh"
+  else
+    sh "$dotfiles_dir/orca/install.sh" --no-deps
+  fi
+  echo
+fi
+
 # runtime · what needs it
 # deliberately not installed for you: these are usually managed by
 # nvm/pyenv/goenv, and installing them over brew/apt would shadow that setup.

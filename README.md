@@ -104,6 +104,12 @@ resolved from the script's real location.
 Then: open `nvim` (lazy.nvim syncs the plugins from `lazy-lock.json` and Mason
 installs the LSPs) and run `tmux kill-server` before starting a new session.
 
+It also sets `EDITOR=nvim` in your shell's rc file (zsh or bash) unless it
+already is. On a Mac with Orca installed it then runs `orca/install.sh`, which
+installs Karabiner-Elements and copies its files instead of linking them; they
+overwrite the local ones (keeping a backup), so save local changes first with
+`orca/install.sh --save`.
+
 Each tool also has a standalone installer (`nvim/install.sh`, `tmux/install.sh`)
 in case you only want to link one.
 
@@ -116,6 +122,7 @@ in case you only want to link one.
 | `nvim/lazy-lock.json` | Exact plugin versions. Commit it so every machine ends up identical. |
 | `tmux/tmux.conf.local` | Your oh-my-tmux customizations (theme, status bar, plugins). |
 | `tmux/scripts/` | Scripts used by the status bar. |
+| `orca/` | macOS only: AstroNvim-style keys for Orca (through Karabiner-Elements) and Claude Code settings. See [orca/README.md](orca/README.md). |
 
 ## What isn't versioned
 
