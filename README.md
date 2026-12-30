@@ -88,7 +88,7 @@ cd ~/.config/dotfiles
 The repo can live anywhere (`~/dotfiles`, `~/code/dotfiles`, …): the links are
 resolved from the script's real location.
 
-`./install.sh` does four things, and is safe to re-run:
+`./install.sh` does five things, and is safe to re-run:
 
 1. **Installs the missing dependencies** with `brew` or `apt-get` (the second
    table above). `--no-deps` skips this step and never touches the package
@@ -98,7 +98,9 @@ resolved from the script's real location.
    nothing is ever deleted.
 3. **Installs oh-my-tmux** into `~/.local/share/tmux/oh-my-tmux` and generates
    `tmux/tmux.conf` pointing at it.
-4. **Checks** the Neovim version and which runtimes are missing, without
+4. **Copies** the Claude Code agents and skills into `~/.claude`, keeping a
+   backup of any that differ.
+5. **Checks** the Neovim version and which runtimes are missing, without
    installing them.
 
 Then: open `nvim` (lazy.nvim syncs the plugins from `lazy-lock.json` and Mason
@@ -110,8 +112,8 @@ installs Karabiner-Elements and copies its files instead of linking them; they
 overwrite the local ones (keeping a backup), so save local changes first with
 `orca/install.sh --save`.
 
-Each tool also has a standalone installer (`nvim/install.sh`, `tmux/install.sh`)
-in case you only want to link one.
+Each tool also has a standalone installer (`nvim/install.sh`, `tmux/install.sh`,
+`claude/install.sh`) in case you only want one.
 
 ## What's in here
 
@@ -122,10 +124,13 @@ in case you only want to link one.
 | `nvim/lazy-lock.json` | Exact plugin versions. Commit it so every machine ends up identical. |
 | `tmux/tmux.conf.local` | Your oh-my-tmux customizations (theme, status bar, plugins). |
 | `tmux/scripts/` | Scripts used by the status bar. |
+| `claude/` | Claude Code agents and skills. See [claude/README.md](claude/README.md). |
 | `orca/` | macOS only: AstroNvim-style keys for Orca (through Karabiner-Elements) and Claude Code settings. See [orca/README.md](orca/README.md). |
 
 ## What isn't versioned
 
+- `~/.claude/CLAUDE.md` — personal instructions for Claude Code. This repo is
+  public, so copy it by hand; `CLAUDE*.md` is ignored.
 - `tmux/tmux.conf` — a symlink with an absolute path to each machine's
   oh-my-tmux, so `tmux/install.sh` generates it. It has to be a symlink to the
   real file (not a `source-file` wrapper): oh-my-tmux runs `tmux.conf` itself as

@@ -8,3 +8,8 @@ tmux/plugins/
 # subproducto de docs/demo.tape: vhs siempre exige un Output de video, pero el
 # README usa las capturas PNG
 docs/demo.gif
+
+# el CLAUDE.md global es personal y este repo es público: se copia a mano
+CLAUDE*.md
+.env
+.env.*

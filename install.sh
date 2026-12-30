@@ -97,7 +97,7 @@ if [ "$with_deps" -eq 1 ]; then
   echo
 fi
 
-for tool in nvim tmux; do
+for tool in nvim tmux claude; do
   echo "== $tool =="
   sh "$dotfiles_dir/$tool/install.sh"
   echo
